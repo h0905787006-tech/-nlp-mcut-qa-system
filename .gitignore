@@ -58,3 +58,7 @@ data/interim/**/*.md
 data/processed/**/*.json
 !data/interim/**/.keep
 !data/processed/**/.keep
+
+# Week 10：模型與可重新計算的向量檔不上傳
+models/
+data/embeddings/

@@ -37,6 +37,25 @@
 - [x] **語意品質（選修）**：已計算 Raw／Cleaned 的 Shannon 資訊熵中位數。
 - [x] **觀測儀表板與指標**：已產生 4 拼圖並輸出根目錄 `metrics.json`。
 
+## Week 10：關鍵字檢索與語意檢索
+
+- [x] 使用 jieba 斷詞，完成 TF-IDF 與 BM25 關鍵字檢索。
+- [x] 使用 `BAAI/bge-small-zh-v1.5` 句向量與 cosine 相似度完成語意檢索。
+- [x] 以 10 個校規問題人工判斷 Top-3 是否命中正確條文：TF-IDF `hit@3 = 0.40`、BM25 `0.50`、dense `0.80`。
+- [x] 完成兩個自訂問題與三題反思，並輸出 `week10_retrieval_comparison.json`。
+
+### Week 10 新增檔案
+
+- `notebooks/10_vector_similarity.ipynb`：7 個 TODO、檢索結果、人工判斷及反思，保留完整執行輸出。
+- `week10_retrieval_comparison.json`：10 題三種方法的 Top-3、人工判斷、hit@3 與自訂問題。
+
+### Week 10 執行方式
+
+1. 執行 `pip install -r requirements.txt`。
+2. 將老師提供的 `bge-small-zh-v1.5` 放在 `models/bge-small-zh-v1.5/`。
+3. 從 `notebooks/` 執行 `10_vector_similarity.ipynb` 的 **Run All**。
+4. `models/` 與 `data/embeddings/` 只留在本機，已由 `.gitignore` 排除。
+
 ## 執行方式
 1. 在專案資料夾安裝：`pip install -r requirements.txt`。
 2. 放置原始 PDF 至 `data/raw/Academic_Affairs/` 等類別子資料夾。

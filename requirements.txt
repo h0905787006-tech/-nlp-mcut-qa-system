@@ -18,3 +18,9 @@ numpy
 # Week 04 / 08: PDF data ingestion and visualization
 docling
 matplotlib
+
+# Week 10: keyword and semantic retrieval
+jieba
+rank_bm25
+scikit-learn
+sentence-transformers
