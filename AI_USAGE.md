@@ -228,3 +228,49 @@
 - dense 對口語改寫明顯較好，但 Q04、Q08 仍三種方法都未命中，表示語意模型也會受到 chunk 過長、主題混雜及相近條文干擾。
 - 最適合校規問答系統的是混合檢索：以關鍵字保留條號、表單編號等精確訊號，再由句向量補足同義詞與口語問法。
 
+---
+
+## Week 12：切塊策略與向量索引
+
+### AI 協助的部分與建議提示詞
+
+1. **完成固定長度切塊與自動評估函式**
+   - AI 協助完成 `fixed_chunks`、`hit_at_k` 與 `topk_chars`，並保留老師提供的函式介面、參數與檢查格。
+   - 建議提示詞：
+
+     ```text
+     請只完成 12_vector_indexing.ipynb 的 TODO 1–3，不更動教師提供的其他程式。fixed_chunks 要從第 0 個字開始，每次前進 size - overlap 並取 size 個字；hit_at_k 要計算 rank <= k 的比例；topk_chars 要加總 search() 回傳前 k 名的 embed_text 字數。完成後請逐一執行原有 assert，不可刪除或放寬檢查條件。
+     ```
+
+2. **設計兩題自訂問題並依實測排名補充觀察**
+   - AI 從 `data/processed_v2/` 的真實條文選取 10–30 字原文作為答案片段，設計一題接近原文與一題口語改寫，且避開既有 24 題。
+   - AI 依實際輸出補充排名觀察：精確用詞題為 A 第 6、B 第 3、D 第 4；口語題在 A、B、D 都是第 1 名。
+   - 建議提示詞：
+
+     ```text
+     請從 data/processed_v2/ 的 text 原封不動選一段 10–30 字作為 evidence，設計兩個不重複於 QSET 的問題：第一題用詞接近條文，第二題使用口語改寫。執行 A、B、D 排名後，再根據真實 rank 撰寫 why；不得先假設哪一種策略較好，也不得改寫 evidence。
+     ```
+
+3. **依四種策略的真實數據整理反思**
+   - AI 協助比較 hit@3、hit@5 與前 k 名總字數，說明 D 的 hit@5 為 `0.88`，且前 5 名總字數最大值為 `1,832`，比 A 的 `13,452` 更適合交給語言模型。
+   - AI 也依自訂口語題結果，提出以 BM25／TF-IDF 搭配 dense、同義詞擴展或 reranking 的改進方向。
+   - 建議提示詞：
+
+     ```text
+     請只依 Notebook 的真實表格撰寫三題反思，每題 2–3 句。策略選擇必須同時引用 hit@k 與前 k 名總字數；固定長度切塊要說明適用於沒有穩定文件結構的情況；口語題需引用實際排名，若提出改善方法，請連結到第 10 週的混合檢索。不可把 hit@3 較低的策略寫成最高。
+     ```
+
+4. **協助完整執行與繳交檢查**
+   - AI 協助執行 9 份法規重新切塊、建立本機向量索引、完整 Run All，並核對 Notebook 無 error、所有 code cells 都有 execution count。
+   - AI 檢查 `data/processed_v2/`、`data/processed_v2_800/` 與 `data/embeddings/` 由 `.gitignore` 排除，只提交 Week 12 規定檔案，不上傳模型、原始資料或可重新計算的向量檔。
+   - 建議提示詞：
+
+     ```text
+     請依 Week 12 下課前清單檢查：Notebook 所有 ✅ 都通過且保留輸出、三題反思已作答、week12_retrieval_eval.json 已產生、src/rechunk_v2.py 存在、README 與 AI_USAGE 已更新。再用 git check-ignore 驗證 data/processed_v2/、data/processed_v2_800/、data/embeddings/ 不會上傳，並列出實際準備提交的檔案；不得提交模型、raw/interim/processed 資料或 API key。
+     ```
+
+### AI 回答的採用與修正
+
+- **可以採用的部分：** 三個 TODO 的程式均通過原有 assert；9 份法規產生 264 個重新切塊 chunks；四種策略的 hit@k、字數與自訂題排名均能回到 Notebook 輸出及 `week12_retrieval_eval.json` 查證。
+- **需要依實測修正的部分：** 自訂題的 `why` 先保留待填文字，完整執行後才依 A、B、D 的真實排名改寫；反思中的策略比較也以本機結果為準，沒有直接沿用講義的教師示例數字。
+

@@ -56,6 +56,20 @@
 3. 從 `notebooks/` 執行 `10_vector_similarity.ipynb` 的 **Run All**。
 4. `models/` 與 `data/embeddings/` 只留在本機，已由 `.gitignore` 排除。
 
+### Week 12: Chunking Strategies & Vector Index
+- [x] **依結構切塊**：執行 `src/rechunk_v2.py`，產生 `data/processed_v2/`（策略 C、D）
+- [x] **固定長度 + 重疊**：完成 `fixed_chunks`（策略 B）
+- [x] **向量索引**：儲存 `data/embeddings/week12_v2_emb.npy`（策略 D，第 14 週使用）
+- [x] **自動評估**：完成 `hit_at_k`、`topk_chars`，比較 4 種策略
+  | 策略 | hit@3 | hit@5 |
+  |---|---|---|
+  | A 第8週 | 0.75 | 0.79 |
+  | B 固定長度+重疊 | 0.67 | 0.83 |
+  | C 依條文(無標題) | 0.67 | 0.83 |
+  | D 依條文+標題 | 0.71 | 0.88 |
+- [x] **自己出題**：2 題，看 A、B、D 的排名
+- [ ] (選做) 改一個設定再比較一次
+
 ## 執行方式
 1. 在專案資料夾安裝：`pip install -r requirements.txt`。
 2. 放置原始 PDF 至 `data/raw/Academic_Affairs/` 等類別子資料夾。
@@ -66,6 +80,6 @@
 本次以本機 `data/raw/` 內 9 份校規 PDF 完成實測；原始 PDF、interim Markdown 與 processed JSON 依課程規定僅保留在本機，不上傳 GitHub。
 
 ## GitHub 提交
-`git add .` → `git commit -m "feat: 完成 Week 08 資料前處理 (任務 1-A, 1-B, 1-C)"` → `git push`。
+`git add .` → `git commit -m "完成 Week 08 資料前處理 (任務 1-A, 1-B, 1-C)"` → `git push`。
 請確認 GitHub 上**沒有**原始 PDF、大量 interim Markdown 或 processed JSON。
 
