@@ -83,3 +83,21 @@
 `git add .` → `git commit -m "完成 Week 08 資料前處理 (任務 1-A, 1-B, 1-C)"` → `git push`。
 請確認 GitHub 上**沒有**原始 PDF、大量 interim Markdown 或 processed JSON。
 
+### Week 14: RAG Pipeline
+
+- [x] **檢索 R**：`retrieve` 使用 Week 12 策略 D 的索引取前 5 名。
+- [x] **組合提示 A**：`build_prompt` 為 `embed_text` 加上來源編號，再組合條文與問題。
+- [x] **生成 G**：用 Groq `openai/gpt-oss-120b` 根據檢索條文回答，並檢查引用與找不到的回覆。
+- [x] **11 題測試**：答對 5 / 8，校規沒有時說找不到 3 / 3。
+- [x] **自己出 3 題並查證**：依原文與引用條號核對結果，判定為錯誤、正確、找不到各一題。
+- [x] （自學，12/27 前）Streamlit 網頁介面與[實際介面截圖](app/screenshot.png)。
+
+使用專案的 `.venv` 開啟 `notebooks/week14/14_rag_pipeline.ipynb`。需備妥 Week 12 的切塊、索引和模型，以及 Week 13 的本機 `.env`。
+
+從專案根目錄執行網頁介面。範例按鈕會將問題填入查詢欄，送出前可以編輯。
+
+```powershell
+pip install -r requirements.txt
+streamlit run app/app.py --server.address 127.0.0.1
+```
+

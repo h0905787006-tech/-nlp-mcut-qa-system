@@ -28,3 +28,6 @@ sentence-transformers
 # Week 13: Groq API check
 openai
 python-dotenv
+
+# Week 14: Streamlit interface
+streamlit
